@@ -24,3 +24,6 @@
 !/official/
 !/official/*.html
 !/official/styles.css
+!/official/reveal.js
+!/official/assets/
+!/official/assets/consultation-diptych.webp
