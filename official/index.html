@@ -6,8 +6,11 @@
   <meta name="description" content="보험설계사를 위한 AI 고객관리 앱 퍼스냅스. 상담 내용과 약속을 남기고 다음 연락을 준비하세요.">
   <title>공식 사이트 | 퍼스냅스</title>
   <link rel="icon" href="../favicon.png" type="image/png">
-  <link rel="stylesheet" href="./styles.css?v=scroll-reveal">
+  <link rel="stylesheet" href="./styles.css?v=hero-context">
+  <link rel="stylesheet" href="./hero-context.css?v=neural-sculpture-v25">
   <script defer src="./reveal.js?v=scroll-reveal"></script>
+  <script defer src="./hero-context.js?v=neural-sculpture-v27"></script>
+  <script type="module" src="./hero-spatial.js?v=neural-sculpture-v23"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -24,6 +27,76 @@
     </div>
   </header>
   <main id="main">
+    <section class="hero-showcase" aria-label="고객의 맥락이 연결되는 퍼스냅스 (가상 고객 예시)">
+      <canvas class="context-constellation" aria-hidden="true"></canvas>
+      <figure class="hero-context">
+        <div class="context-scene" tabindex="0" role="group" aria-label="고객 명함과 연결된 상담 맥락" aria-describedby="context-hint">
+          <canvas class="context-network" aria-hidden="true"></canvas>
+          <div class="context-map-layer" hidden>
+            <div class="context-map-guide">
+              <span>인맥 지도</span>
+              <strong>연락처 너머,<br class="context-guide-break"> 고객과 나눈 이야기까지.</strong>
+              <p>고객 이름을 눌러 지난 상담과 근황, 다음 약속을 확인해 보세요.</p>
+            </div>
+            <button type="button" class="context-person" data-customer="park" style="--map-x:48%;--map-y:43%"><span class="context-person-avatar">박</span><span>박 고객님</span></button>
+            <button type="button" class="context-person" data-customer="kim" style="--map-x:22%;--map-y:24%"><span class="context-person-avatar">김</span><span>김 고객님</span></button>
+            <button type="button" class="context-person" data-customer="lee" style="--map-x:77%;--map-y:27%"><span class="context-person-avatar">이</span><span>이 고객님</span></button>
+            <button type="button" class="context-person" data-customer="choi" style="--map-x:70%;--map-y:73%"><span class="context-person-avatar">최</span><span>최 고객님</span></button>
+            <div class="context-map-controls" role="group" aria-label="인맥 지도 탐색">
+              <button type="button" data-map-zoom-out aria-label="축소">−</button>
+              <button type="button" data-map-zoom-in aria-label="확대">+</button>
+              <span aria-hidden="true"></span>
+              <button type="button" data-map-pan aria-pressed="false">이동</button>
+              <button type="button" data-map-reset>처음 보기</button>
+            </div>
+            <div class="context-map-legend"><span><i></i> 소개 관계</span><span><i></i> 가족 관계</span></div>
+          </div>
+          <button type="button" class="context-map-back" hidden><span aria-hidden="true">‹</span> 다른 고객 보기</button>
+          <div class="context-card">
+            <div class="context-card-face">
+              <div class="context-card-top"><span>고객 명함</span><span class="context-card-mark">P.</span></div>
+              <strong>박 고객님</strong>
+              <span class="context-card-meta">010 · •••• · 1234</span>
+              <span class="context-card-meta">직업 · 자영업</span>
+              <span class="context-card-relation">김 고객님 소개</span>
+              <span class="context-card-brand">Persnapse<span>.</span></span>
+            </div>
+          </div>
+          <div class="context-node context-node-consult">
+            <div class="context-node-heading">
+              <svg class="context-node-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM15 3v4h4M8 11h8M8 15h5"/></svg>
+              <span class="context-node-label">지난 상담</span>
+            </div>
+            <strong class="context-note-quote">보험 서류 확인</strong>
+            <span class="context-node-detail">상담 메모</span>
+          </div>
+          <div class="context-node context-node-life">
+            <div class="context-node-heading">
+              <svg class="context-node-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8 9 9 0 0 1-3-.5L4 21l1.5-5A8 8 0 1 1 20 11zM8 10h8M8 14h5"/></svg>
+              <span class="context-node-label">최근 근황</span>
+            </div>
+            <strong>카페 오픈</strong>
+            <span class="context-node-detail">새로운 소식</span>
+          </div>
+          <div class="context-node context-node-contract">
+            <div class="context-node-heading">
+              <svg class="context-node-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6zM9 12l2 2 4-4"/></svg>
+              <span class="context-node-label">계약 현황</span>
+            </div>
+            <div class="context-contract-row"><strong>자동차보험</strong><span class="context-countdown">D-30</span></div>
+            <span class="context-node-detail">갱신 예정</span>
+          </div>
+          <div class="context-node context-node-promise">
+            <div class="context-node-heading">
+              <svg class="context-node-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15l3 3 5-6"/></svg>
+              <span class="context-node-label">다음 약속</span>
+            </div>
+            <div class="context-promise-row"><span class="context-date-tile" aria-label="12월 1일"><small>12월</small><b>1</b></span><strong>화요일<br>다시 연락</strong></div>
+          </div>
+        </div>
+        <figcaption id="context-hint" class="context-hint"><span aria-hidden="true">↔</span> 눌러 드래그하거나 방향키로 돌려보세요</figcaption>
+      </figure>
+    </section>
     <section class="wrap home-hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow">지난 상담을 다음 연락에 연결하는 보험설계사 고객관리 앱</p>
@@ -33,7 +106,7 @@
         </div>
       </div>
       <figure class="hero-figure">
-        <img src="./assets/consultation-diptych.webp" width="1536" height="1024" fetchpriority="high" alt="지난 상담에서는 고객이 보험 서류의 보라색 항목을 짚고, 다음 상담에서는 같은 항목을 설계사가 먼저 짚어 보여줍니다.">
+        <img src="./assets/consultation-diptych.webp" width="1536" height="1024" loading="lazy" alt="지난 상담에서는 고객이 보험 서류의 보라색 항목을 짚고, 다음 상담에서는 같은 항목을 설계사가 먼저 짚어 보여줍니다.">
         <span class="hero-scene-label hero-scene-previous" aria-hidden="true">지난 상담</span>
         <span class="hero-scene-label hero-scene-next" aria-hidden="true">다음 상담</span>
       </figure>

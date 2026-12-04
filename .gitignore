@@ -25,5 +25,12 @@
 !/official/*.html
 !/official/styles.css
 !/official/reveal.js
+!/official/hero-context.css
+!/official/hero-context.js
 !/official/assets/
 !/official/assets/consultation-diptych.webp
+
+!/official/hero-spatial.js
+!/official/vendor/
+!/official/vendor/three.module.min.js
+!/official/vendor/THREE-LICENSE.txt
