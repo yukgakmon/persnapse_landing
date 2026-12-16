@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/official/",
+      "destination": "https://www.persnapse.com/app-privacy.html",
+      "permanent": true
+    },
+    {
       "source": "/official/contact.html",
       "destination": "https://www.persnapse.com/contact.html",
       "permanent": true
