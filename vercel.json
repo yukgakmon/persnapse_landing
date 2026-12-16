@@ -1,0 +1,39 @@
+{
+  "redirects": [
+    {
+      "source": "/official/app-privacy.html",
+      "destination": "https://www.persnapse.com/app-privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/official/contact.html",
+      "destination": "https://www.persnapse.com/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/official",
+      "destination": "https://www.persnapse.com/",
+      "permanent": true
+    },
+    {
+      "source": "/official/index.html",
+      "destination": "https://www.persnapse.com/",
+      "permanent": true
+    },
+    {
+      "source": "/official/services.html",
+      "destination": "https://www.persnapse.com/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/official/team.html",
+      "destination": "https://www.persnapse.com/team.html",
+      "permanent": true
+    },
+    {
+      "source": "/official/validation.html",
+      "destination": "https://www.persnapse.com/validation.html",
+      "permanent": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 *
 !/.gitignore
 !/README.md
+!/vercel.json
 !/index.html
 !/privacy.html
 !/insurance-customer-management.html
