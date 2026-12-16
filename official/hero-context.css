@@ -643,3 +643,37 @@
   .context-node-detail {font-size:10px;}
   .context-countdown {font-size:10px;padding:2px 3px;}
 }
+
+/* Allow the sculpture to use the extra horizontal space on a large monitor.
+   The detail card size and the mobile layout remain unchanged. */
+@media (min-width:1500px) {
+  .hero-context {width:min(100%,1480px);}
+  .context-card {max-width:482px;}
+}
+
+/* The reference-matched 2.5D atlas sits in front of the dark WebGL backdrop.
+   The card is still rendered using its existing glass material. */
+.webgl-active .context-constellation {visibility:visible;}
+.context-person.is-hub .context-person-avatar {
+  width:17px;height:17px;background:#f6edff;border-color:#e8d9f6;
+  box-shadow:0 0 5px #b6a0de55;
+}
+.context-person[data-customer="park"].is-hub .context-person-avatar {
+  background:#f6edff;border-color:#e8d9f6;
+}
+@media(max-width:760px){
+  .context-person.is-hub .context-person-avatar {width:14px;height:14px;}
+}
+
+/* The measured Canvas dots are the stars themselves; HTML controls are
+   transparent hit areas, so customers do not acquire oversized duplicate dots. */
+.context-person .context-person-avatar,
+.context-person.is-hub .context-person-avatar,
+.context-person[data-customer="park"] .context-person-avatar {
+  background:transparent;border-color:transparent;box-shadow:none;
+}
+.context-person:hover .context-person-avatar,
+.context-person:focus-visible .context-person-avatar {
+  background:transparent;border-color:#e3cdf4a0;box-shadow:0 0 0 4px #c5a9e42e;
+}
+.hero-showcase {background:radial-gradient(ellipse at 50% 45%,#291d34 0%,#24192f 50%,#1e1428 100%);}

@@ -20,7 +20,7 @@ if (host) {
     backdrop.width=backdrop.height=256;
     const backdropContext=backdrop.getContext("2d");
     const haze=backdropContext.createRadialGradient(128,115,0,128,115,156);
-    haze.addColorStop(0,"#2b223b");haze.addColorStop(.46,"#231b30");haze.addColorStop(1,"#1c1627");
+    haze.addColorStop(0,"#291d34");haze.addColorStop(.46,"#24192f");haze.addColorStop(1,"#1e1428");
     backdropContext.fillStyle=haze;backdropContext.fillRect(0,0,256,256);
     const backdropTexture=new THREE.CanvasTexture(backdrop);
     backdropTexture.colorSpace=THREE.SRGBColorSpace;
@@ -95,6 +95,8 @@ if (host) {
         }
         l.frustumCulled=false;globe.add(l);links.push(l);
       }
+      for(let i=points.length;i<beads.length;i++)beads[i].visible=false;
+      for(let i=edges.length;i<links.length;i++)links[i].visible=false;
       count=points.length;edgeCount=edges.length;
     }
 
@@ -129,10 +131,10 @@ if (host) {
       camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(h/(2*focal)));
       camera.aspect=w/h; camera.position.set(0,0,focal);camera.lookAt(0,0,0);camera.updateProjectionMatrix();
     }
-    const farLineColor=new THREE.Color(0x826f9d);
-    const nearLineColor=new THREE.Color(0xc1a8dd);
-    const nearTrunkColor=new THREE.Color(0xd1bce9);
-    const nearBridgeColor=new THREE.Color(0xb29acb);
+    const farLineColor=new THREE.Color(0x6b5a80);
+    const nearLineColor=new THREE.Color(0xc9b5e4);
+    const nearTrunkColor=new THREE.Color(0xd6c3ed);
+    const nearBridgeColor=new THREE.Color(0xbba5dc);
     const fiberColor=new THREE.Color(),fiberHighlight=new THREE.Color(),fiberEdge=new THREE.Color();
     const fiberWhite=new THREE.Color(0xe6d9f6);
     function renderGraph({points,edges,curves,fade,skyWidth,skyHeight,focal,travel,detail,selectedIndex}) {
@@ -147,19 +149,21 @@ if (host) {
       points.forEach((p,i)=>{
         const xyz=toWorld(p);
         const light=beads[i];
-        const radius=(p.root?2.9+1.85*p.d:1.02+p.d*2.48);
+        const radius=(p.root?2.9+1.85*p.d:(1.15+p.d*2.20)*(.74+.61*p.prominence));
         light.position.copy(xyz);
-        light.scale.setScalar(radius*6.6);
-        light.material.opacity=fade*(.47+p.d*.50);
+        light.scale.setScalar(radius*6.6*(p.supplemental?.82:1));
+        light.material.opacity=fade*Math.min(.98,.22+.46*p.d+.30*p.prominence)*(p.supplemental?.78:1);
         light.visible=!p.named||(detail&&i!==selectedIndex&&travel>=.55);
         p.world=xyz;
       });
-      edges.forEach(([a,b,type,bridge,bend,start,end],i)=>{
+      edges.forEach(([a,b,type,bridge,bend,start,end,supplemental,weight],i)=>{
         const line=links[i],p=points[a],q=points[b],control=toWorld(curves[i]);
+        line.visible=true;
         const pos=line.geometry.attributes.position;
         const px=p.world,qx=q.world;
         const depth=(p.d+q.d)*.5;
         const trunk=p.root||q.root;
+        const importance=weight??.32;
         const colors=line.geometry.attributes.color;
         const zoomWidth=Math.max(.82,Math.min(1.6,Math.sqrt((p.scale+q.scale)*.5)));
         // The ribbon has a fine highlight in its middle, and a quiet
@@ -175,13 +179,14 @@ if (host) {
           const dy=2*(u*(control.y-px.y)+t*(qx.y-control.y));
           const len=Math.max(.00001,Math.hypot(dx,dy));
           const localDepth=p.d+(q.d-p.d)*t;
-          const half=(start+(end-start)*t)*(.70+.41*localDepth)*zoomWidth;
+          const level=THREE.MathUtils.clamp((localDepth-.08)/.76,0,1);
+          const half=(start+(end-start)*t)*(.58+.60*level)*zoomWidth;
           const worldWidth=half*(focal-z)/focal;
           pos.setXYZ(j*3,x-dy/len*worldWidth,y+dx/len*worldWidth,z);
           pos.setXYZ(j*3+1,x,y,z);
           pos.setXYZ(j*3+2,x+dy/len*worldWidth,y-dx/len*worldWidth,z);
-          fiberColor.copy(farLineColor).lerp(trunk?nearTrunkColor:bridge?nearBridgeColor:nearLineColor,localDepth);
-          fiberHighlight.copy(fiberColor).lerp(fiberWhite,.16+localDepth*.13);
+          fiberColor.copy(farLineColor).lerp(trunk?nearTrunkColor:bridge?nearBridgeColor:nearLineColor,Math.pow(level,1.10));
+          fiberHighlight.copy(fiberColor).lerp(fiberWhite,.035+level*.19+importance*.08);
           fiberEdge.copy(fiberColor).multiplyScalar(.96);
           colors.setXYZ(j*3,fiberEdge.r,fiberEdge.g,fiberEdge.b);
           colors.setXYZ(j*3+1,fiberHighlight.r,fiberHighlight.g,fiberHighlight.b);
@@ -190,9 +195,10 @@ if (host) {
         pos.needsUpdate=true;
         if(type){
           line.computeLineDistances();
-          line.material.color.copy(farLineColor).lerp(trunk?nearTrunkColor:bridge?nearBridgeColor:nearLineColor,depth);
+          line.material.color.copy(farLineColor).lerp(trunk?nearTrunkColor:bridge?nearBridgeColor:nearLineColor,Math.pow(THREE.MathUtils.clamp((depth-.08)/.76,0,1),1.10));
         }else colors.needsUpdate=true;
-        line.material.opacity=fade*Math.min(.88,(.55+depth*.32)*(trunk?1.18:bridge?.90:1));
+        const level=THREE.MathUtils.clamp((depth-.08)/.76,0,1);
+        line.material.opacity=fade*Math.min(.94,(.27+.65*Math.pow(level,1.18)+importance*.12)*(trunk?1.10:1))*(.72+.28*importance)*(supplemental?.73:1);
       });
     }
     function renderCard({x,y,w,h,scale,alpha,pitch,yaw,roll}) {
